@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Announcements - UAF University{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1 class="mb-4">Announcements</h1>
+
+    {% if announcements %}
+    <div class="row">
+        {% for announcement in announcements %}
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">{{ announcement.title }}</h5>
+                    <p class="card-text">{{ announcement.content|truncatewords:30 }}</p>
+                    <p class="text-muted small">
+                        <strong>By:</strong> {{ announcement.created_by.get_full_name }}<br>
+                        <strong>Date:</strong> {{ announcement.created_at|date:"M d, Y" }}
+                    </p>
+                    <a href="#" class="btn btn-sm btn-primary">Read More</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="alert alert-info">
+        <p>No announcements available at the moment.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

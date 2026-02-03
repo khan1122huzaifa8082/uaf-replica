@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}LMS Dashboard - UAF University{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1 class="mb-4">LMS Dashboard</h1>
+
+    {% if user.is_authenticated %}
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h3>{{ enrolled_courses_count }}</h3>
+                    <p>Enrolled Courses</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h3>{{ completed_assignments }}</h3>
+                    <p>Assignments Done</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h3>{{ pending_assignments }}</h3>
+                    <p>Pending Tasks</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h3>{{ average_grade|floatformat:1 }}%</h3>
+                    <p>Average Grade</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h3>My Courses</h3>
+    {% if courses %}
+    <div class="row">
+        {% for course in courses %}
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">{{ course.title }}</h5>
+                    <p class="card-text">{{ course.description|truncatewords:30 }}</p>
+                    <p class="text-muted small"><strong>Instructor:</strong> {{ course.instructor.get_full_name }}</p>
+                    <a href="{% url 'lms:course_detail' course.id %}" class="btn btn-primary btn-sm">View Course</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="alert alert-info">
+        <p>You are not enrolled in any courses yet. <a href="{% url 'lms:courses' %}">Browse available courses</a></p>
+    </div>
+    {% endif %}
+    {% else %}
+    <div class="alert alert-warning">
+        <p>Please <a href="{% url 'admin:login' %}">login</a> to access the LMS.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

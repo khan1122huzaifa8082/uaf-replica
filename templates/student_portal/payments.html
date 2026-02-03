@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}Payment Management - UAF University{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1 class="mb-4">Payment Management</h1>
+
+    {% if user.is_authenticated %}
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h3>${{ total_due|floatformat:2 }}</h3>
+                    <p>Total Due</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h3>${{ paid_amount|floatformat:2 }}</h3>
+                    <p>Paid Amount</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h3>${{ outstanding_balance|floatformat:2 }}</h3>
+                    <p>Outstanding Balance</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h3>{{ pending_count }}</h3>
+                    <p>Pending Invoices</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% if payments %}
+    <div class="card">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Payment History</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Invoice #</th>
+                            <th>Amount</th>
+                            <th>Description</th>
+                            <th>Due Date</th>
+                            <th>Payment Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for payment in payments %}
+                        <tr>
+                            <td>#{{ payment.id }}</td>
+                            <td>${{ payment.amount|floatformat:2 }}</td>
+                            <td>{{ payment.description }}</td>
+                            <td>{{ payment.due_date|date:"M d, Y" }}</td>
+                            <td>{{ payment.payment_date|date:"M d, Y"|default:"Pending" }}</td>
+                            <td>
+                                {% if payment.payment_date %}
+                                <span class="badge bg-success">Paid</span>
+                                {% elif payment.due_date < today %}
+                                <span class="badge bg-danger">Overdue</span>
+                                {% else %}
+                                <span class="badge bg-warning">Pending</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    {% if outstanding_balance > 0 %}
+    <button class="btn btn-success btn-lg mt-4">Pay Now</button>
+    {% endif %}
+    {% else %}
+    <div class="alert alert-info">
+        <p>No payment records available.</p>
+    </div>
+    {% endif %}
+
+    <a href="{% url 'student:dashboard' %}" class="btn btn-secondary mt-4">Back to Dashboard</a>
+
+    {% else %}
+    <div class="alert alert-warning">
+        <p>Please <a href="{% url 'admin:login' %}">login</a> to view payment details.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}News & Articles - UAF University{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1 class="mb-4">News & Articles</h1>
+
+    <div class="row">
+        <div class="col-md-8">
+            {% if articles %}
+            {% for article in articles %}
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h5 class="card-title">{{ article.title }}</h5>
+                    <p class="text-muted small">
+                        <strong>{{ article.category.name }}</strong> | 
+                        {{ article.published_date|date:"M d, Y" }} | 
+                        {{ article.view_count }} views
+                    </p>
+                    <p class="card-text">{{ article.content|truncatewords:50 }}</p>
+                    <a href="{% url 'news:detail' article.id %}" class="btn btn-sm btn-primary">Read More</a>
+                </div>
+            </div>
+            {% endfor %}
+
+            <!-- Pagination -->
+            {% if is_paginated %}
+            <nav aria-label="Page navigation">
+                <ul class="pagination">
+                    {% if page_obj.has_previous %}
+                    <li class="page-item"><a class="page-link" href="?page=1">First</a></li>
+                    <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">Previous</a></li>
+                    {% endif %}
+
+                    <li class="page-item active"><a class="page-link" href="#">Page {{ page_obj.number }}</a></li>
+
+                    {% if page_obj.has_next %}
+                    <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">Next</a></li>
+                    <li class="page-item"><a class="page-link" href="?page={{ page_obj.paginator.num_pages }}">Last</a></li>
+                    {% endif %}
+                </ul>
+            </nav>
+            {% endif %}
+            {% else %}
+            <div class="alert alert-info">
+                <p>No articles published yet.</p>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="col-md-4">
+            <div class="card mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Categories</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        {% for category in categories %}
+                        <li class="list-group-item">
+                            <a href="{% url 'news:category' category.slug %}">{{ category.name }}</a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

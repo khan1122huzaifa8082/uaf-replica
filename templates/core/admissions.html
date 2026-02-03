@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Admissions - UAF University{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1 class="mb-4">Admissions</h1>
+
+    <div class="row">
+        <div class="col-md-8">
+            <h3>Admission Requirements</h3>
+            
+            {% if requirements %}
+            <div class="accordion mb-4" id="requirementsAccordion">
+                {% for req in requirements %}
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#requirement{{ req.id }}">
+                            {{ req.degree_level }} - {{ req.program }}
+                        </button>
+                    </h2>
+                    <div id="requirement{{ req.id }}" class="accordion-collapse collapse" data-bs-parent="#requirementsAccordion">
+                        <div class="accordion-body">
+                            <p><strong>Minimum Score:</strong> {{ req.minimum_score }}</p>
+                            <p><strong>Required Documents:</strong></p>
+                            <p>{{ req.required_documents }}</p>
+                            {% if req.description %}
+                            <p>{{ req.description }}</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="alert alert-info">
+                <p>Admission requirements information coming soon.</p>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="col-md-4">
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h5 class="card-title">Apply Now</h5>
+                    <p class="card-text">Ready to start your journey with us?</p>
+                    <a href="{% url 'contact:page' %}" class="btn btn-primary w-100">Contact Admissions</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

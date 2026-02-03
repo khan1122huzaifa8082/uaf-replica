@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ program.name }} - UAF University{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row">
+        <div class="col-md-8">
+            <h1>{{ program.name }}</h1>
+            <p class="lead">
+                <span class="badge bg-info">{{ program.get_degree_level_display }}</span>
+                <span class="badge bg-secondary">{{ program.department }}</span>
+            </p>
+
+            {% if program.featured_image %}
+            <img src="{{ program.featured_image.url }}" class="img-fluid rounded mb-4" alt="{{ program.name }}">
+            {% endif %}
+
+            <h3>Overview</h3>
+            <p>{{ program.description }}</p>
+
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <h5>Program Details</h5>
+                    <ul>
+                        <li><strong>Duration:</strong> {{ program.duration }}</li>
+                        <li><strong>Department:</strong> {{ program.department }}</li>
+                        <li><strong>Intake Capacity:</strong> {{ program.intake_capacity }}</li>
+                        <li><strong>Credits Required:</strong> TBD</li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <h5>Program Status</h5>
+                    <p>
+                        {% if program.is_active %}
+                            <span class="badge bg-success">Currently Active</span>
+                        {% else %}
+                            <span class="badge bg-danger">Not Active</span>
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+
+            {% if admission_requirements %}
+            <h3>Admission Requirements</h3>
+            <ul>
+                {% for req in admission_requirements %}
+                <li>
+                    <strong>{{ req.title }}</strong>
+                    <p>{{ req.description }}</p>
+                </li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+
+            <a href="{% url 'core:programs' %}" class="btn btn-secondary">Back to Programs</a>
+            <a href="{% url 'core:admissions' %}" class="btn btn-primary">Apply Now</a>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Quick Actions</h5>
+                    <a href="{% url 'core:admissions' %}" class="btn btn-primary btn-block w-100 mb-2">Apply Now</a>
+                    <a href="{% url 'core:faculty' %}" class="btn btn-outline-primary btn-block w-100">View Faculty</a>
+                </div>
+            </div>
+
+            <div class="card mt-3">
+                <div class="card-body">
+                    <h5 class="card-title">Contact Department</h5>
+                    <p class="card-text">
+                        <small>For more information about this program, please contact the department.</small>
+                    </p>
+                    <a href="{% url 'contact:page' %}" class="btn btn-outline-secondary w-100">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

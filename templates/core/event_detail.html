@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}{{ event.title }} - UAF University{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8">
+            <h1>{{ event.title }}</h1>
+            <p class="text-muted mb-4">
+                <strong>{{ event.event_date|date:"F d, Y H:i" }}</strong> | {{ event.location }}
+            </p>
+
+            {% if event.description %}
+            <div class="mb-4">
+                {{ event.description }}
+            </div>
+            {% endif %}
+
+            <a href="{% url 'core:events' %}" class="btn btn-primary">Back to Events</a>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Event Details</h5>
+                    <p><strong>Date & Time:</strong><br>{{ event.event_date|date:"M d, Y H:i" }}</p>
+                    <p><strong>Location:</strong><br>{{ event.location }}</p>
+                    {% if event.organizer %}
+                    <p><strong>Organizer:</strong><br>{{ event.organizer }}</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

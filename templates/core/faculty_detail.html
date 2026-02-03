@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}{{ faculty.name }} - UAF University{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-4">
+            {% if faculty.photo %}
+            <img src="{{ faculty.photo.url }}" class="img-fluid rounded mb-3" alt="{{ faculty.name }}">
+            {% else %}
+            <div class="bg-light rounded p-5 text-center mb-3">
+                <p class="text-muted">No photo available</p>
+            </div>
+            {% endif %}
+        </div>
+        <div class="col-md-8">
+            <h1>{{ faculty.name }}</h1>
+            <p class="text-muted"><strong>{{ faculty.title }}</strong></p>
+            
+            <div class="mb-4">
+                <h5>Contact Information</h5>
+                {% if faculty.email %}
+                <p><strong>Email:</strong> <a href="mailto:{{ faculty.email }}">{{ faculty.email }}</a></p>
+                {% endif %}
+                {% if faculty.phone %}
+                <p><strong>Phone:</strong> {{ faculty.phone }}</p>
+                {% endif %}
+                {% if faculty.office %}
+                <p><strong>Office:</strong> {{ faculty.office }}</p>
+                {% endif %}
+            </div>
+
+            {% if faculty.bio %}
+            <div class="mb-4">
+                <h5>Biography</h5>
+                <p>{{ faculty.bio }}</p>
+            </div>
+            {% endif %}
+
+            {% if faculty.department %}
+            <div class="mb-4">
+                <h5>Department</h5>
+                <p>{{ faculty.department }}</p>
+            </div>
+            {% endif %}
+
+            <a href="{% url 'core:faculty' %}" class="btn btn-primary">Back to Faculty</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

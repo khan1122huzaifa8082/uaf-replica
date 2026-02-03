@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}My Books - UAF Library{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1 class="mb-4">My Issued Books</h1>
+
+    {% if user.is_authenticated %}
+    {% if issues %}
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Book Title</th>
+                    <th>Issue Date</th>
+                    <th>Due Date</th>
+                    <th>Status</th>
+                    <th>Fine (if any)</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for issue in issues %}
+                <tr>
+                    <td>{{ issue.book.title }}</td>
+                    <td>{{ issue.issue_date|date:"M d, Y" }}</td>
+                    <td>{{ issue.due_date|date:"M d, Y" }}</td>
+                    <td>
+                        {% if issue.return_date %}
+                        <span class="badge bg-success">Returned</span>
+                        {% elif issue.due_date < today %}
+                        <span class="badge bg-danger">Overdue</span>
+                        {% else %}
+                        <span class="badge bg-warning">Active</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if issue.fine_amount %}
+                        <strong>${{ issue.fine_amount }}</strong>
+                        {% else %}
+                        -
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if not issue.return_date %}
+                        <button class="btn btn-sm btn-primary">Return Book</button>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="alert alert-info">
+        <p>You have not issued any books yet. <a href="{% url 'library:books' %}">Browse our collection</a></p>
+    </div>
+    {% endif %}
+    {% else %}
+    <div class="alert alert-warning">
+        <p>Please <a href="{% url 'admin:login' %}">login</a> to view your issued books.</p>
+    </div>
+    {% endif %}
+
+    <a href="{% url 'library:home' %}" class="btn btn-secondary">Back to Library</a>
+</div>
+{% endblock %}

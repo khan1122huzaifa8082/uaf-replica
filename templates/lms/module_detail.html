@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}{{ module.title }} - UAF University{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1>{{ module.title }}</h1>
+    <p class="text-muted"><strong>Course:</strong> {{ module.course.title }}</p>
+
+    <hr>
+
+    <h3>Lessons</h3>
+    {% if lessons %}
+    <ul class="list-group mb-4">
+        {% for lesson in lessons %}
+        <li class="list-group-item">
+            <a href="{% url 'lms:lesson_detail' lesson.id %}">{{ lesson.title }}</a>
+            {% if lesson.video_url %}
+            <span class="badge bg-info float-end">Video</span>
+            {% endif %}
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p class="text-muted">No lessons in this module yet.</p>
+    {% endif %}
+
+    <a href="{% url 'lms:course_detail' module.course.id %}" class="btn btn-primary">Back to Course</a>
+</div>
+{% endblock %}

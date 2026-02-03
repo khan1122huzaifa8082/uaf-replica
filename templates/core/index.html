@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - UAF University{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Hero Section -->
+    <div class="jumbotron bg-light p-5 rounded mb-5">
+        <h1 class="display-4">Welcome to UAF University</h1>
+        <p class="lead">University of Agriculture Fawara Jhang - Excellence in Education and Research</p>
+        <hr class="my-4">
+        <a class="btn btn-primary btn-lg" href="{% url 'core:admissions' %}" role="button">Apply Now</a>
+        <a class="btn btn-secondary btn-lg" href="{% url 'core:programs' %}" role="button">Explore Programs</a>
+    </div>
+
+    <!-- Featured Announcements -->
+    {% if announcements %}
+    <section class="mb-5">
+        <h2 class="mb-4">Latest Announcements</h2>
+        <div class="row">
+            {% for announcement in announcements %}
+            <div class="col-md-6 mb-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ announcement.title }}</h5>
+                        <p class="card-text">{{ announcement.content|truncatewords:30 }}</p>
+                        <span class="badge bg-{{ announcement.get_category_display|lower }}">{{ announcement.get_category_display }}</span>
+                        <small class="text-muted d-block mt-2">{{ announcement.publish_date|date:"M d, Y" }}</small>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <a href="{% url 'core:announcements' %}" class="btn btn-outline-primary">View All Announcements</a>
+    </section>
+    {% endif %}
+
+    <!-- Featured Events -->
+    {% if events %}
+    <section class="mb-5">
+        <h2 class="mb-4">Upcoming Events</h2>
+        <div class="row">
+            {% for event in events %}
+            <div class="col-md-6 mb-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ event.title }}</h5>
+                        <p class="card-text">
+                            <small class="text-muted">
+                                📅 {{ event.start_date|date:"M d, Y" }}<br>
+                                📍 {{ event.location }}
+                            </small>
+                        </p>
+                        <p class="card-text">{{ event.description|truncatewords:20 }}</p>
+                    </div>
+                    <div class="card-footer">
+                        <a href="{% url 'core:event-detail' event.id %}" class="btn btn-sm btn-primary">View Details</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <a href="{% url 'core:events' %}" class="btn btn-outline-primary">View All Events</a>
+    </section>
+    {% endif %}
+
+    <!-- Featured Programs -->
+    {% if programs %}
+    <section class="mb-5">
+        <h2 class="mb-4">Our Programs</h2>
+        <div class="row">
+            {% for program in programs %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ program.name }}</h5>
+                        <p class="card-text">
+                            <strong>{{ program.get_degree_level_display }}</strong><br>
+                            Duration: {{ program.duration }}<br>
+                            Department: {{ program.department }}
+                        </p>
+                        <p class="card-text">{{ program.description|truncatewords:15 }}</p>
+                    </div>
+                    <div class="card-footer">
+                        <a href="{% url 'core:program-detail' program.slug %}" class="btn btn-sm btn-primary">Learn More</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <a href="{% url 'core:programs' %}" class="btn btn-outline-primary">View All Programs</a>
+    </section>
+    {% endif %}
+
+    <!-- Quick Stats -->
+    <section class="bg-light p-4 rounded mb-5">
+        <div class="row text-center">
+            <div class="col-md-4 mb-3">
+                <h3 class="text-primary">50+</h3>
+                <p>Academic Programs</p>
+            </div>
+            <div class="col-md-4 mb-3">
+                <h3 class="text-primary">500+</h3>
+                <p>Faculty Members</p>
+            </div>
+            <div class="col-md-4 mb-3">
+                <h3 class="text-primary">10,000+</h3>
+                <p>Active Students</p>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

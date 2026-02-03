@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}Faculty - UAF University{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="mb-4">Faculty Directory</h1>
+
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-body">
+                    <p>Meet our distinguished faculty members who are committed to excellence in teaching and research.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% if faculty_members %}
+    <div class="row">
+        {% for faculty in faculty_members %}
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card h-100">
+                {% if faculty.profile_picture %}
+                <img src="{{ faculty.profile_picture.url }}" class="card-img-top" alt="{{ faculty.user.get_full_name }}">
+                {% else %}
+                <div class="card-img-top bg-secondary d-flex align-items-center justify-content-center" style="height: 300px;">
+                    <span class="text-white">No Photo</span>
+                </div>
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ faculty.user.get_full_name }}</h5>
+                    <p class="card-text">
+                        <strong>{{ faculty.designation }}</strong><br>
+                        <small class="text-muted">{{ faculty.department }}</small>
+                    </p>
+                    <p class="card-text">
+                        <small>{{ faculty.specialization }}</small>
+                    </p>
+                </div>
+                <div class="card-footer">
+                    <a href="{% url 'core:faculty-detail' faculty.id %}" class="btn btn-sm btn-primary w-100">View Profile</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="alert alert-info">No faculty members found.</div>
+    {% endif %}
+</div>
+{% endblock %}

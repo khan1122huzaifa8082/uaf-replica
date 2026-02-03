@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Digital Resources - UAF Library{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1 class="mb-4">Digital Resources</h1>
+
+    <p class="lead">Access our collection of digital resources including journals, research papers, and e-books.</p>
+
+    {% if resources %}
+    <div class="row">
+        {% for resource in resources %}
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">{{ resource.title }}</h5>
+                    <p class="card-text">{{ resource.description|truncatewords:30 }}</p>
+                    <p class="text-muted small">
+                        <strong>Type:</strong> {{ resource.resource_type }}<br>
+                        <strong>Added:</strong> {{ resource.added_date|date:"M d, Y" }}
+                    </p>
+                    {% if resource.url %}
+                    <a href="{{ resource.url }}" target="_blank" class="btn btn-primary btn-sm">Access Resource</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="alert alert-info">
+        <p>No digital resources available at the moment.</p>
+    </div>
+    {% endif %}
+
+    <a href="{% url 'library:home' %}" class="btn btn-secondary">Back to Library</a>
+</div>
+{% endblock %}

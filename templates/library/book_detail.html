@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}{{ book.title }} - UAF Library{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-4">
+            {% if book.cover_image %}
+            <img src="{{ book.cover_image.url }}" class="img-fluid rounded mb-3" alt="{{ book.title }}">
+            {% else %}
+            <div class="bg-light rounded p-5 text-center mb-3">
+                <p class="text-muted">No cover image available</p>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="col-md-8">
+            <h1>{{ book.title }}</h1>
+            <p class="text-muted"><strong>{{ book.author }}</strong></p>
+
+            <div class="mb-4">
+                <h5>Book Information</h5>
+                <p><strong>ISBN:</strong> {{ book.isbn }}</p>
+                <p><strong>Category:</strong> {{ book.category }}</p>
+                <p><strong>Publisher:</strong> {{ book.publisher }}</p>
+                <p><strong>Publication Year:</strong> {{ book.publication_year }}</p>
+                <p><strong>Total Copies:</strong> {{ book.total_copies }}</p>
+                <p>
+                    <strong>Availability:</strong>
+                    {% if book.available_copies > 0 %}
+                    <span class="badge bg-success">Available ({{ book.available_copies }} copies)</span>
+                    {% else %}
+                    <span class="badge bg-danger">Not Available</span>
+                    {% endif %}
+                </p>
+            </div>
+
+            {% if book.description %}
+            <div class="mb-4">
+                <h5>Description</h5>
+                <p>{{ book.description }}</p>
+            </div>
+            {% endif %}
+
+            {% if book.available_copies > 0 %}
+            <button class="btn btn-success btn-lg">Issue This Book</button>
+            {% else %}
+            <button class="btn btn-secondary btn-lg" disabled>Not Available</button>
+            {% endif %}
+
+            <a href="{% url 'library:books' %}" class="btn btn-outline-primary btn-lg">Back to Books</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

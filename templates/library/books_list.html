@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Books - UAF Library{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1 class="mb-4">Library Books</h1>
+
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <form method="get" class="input-group">
+                <input type="text" class="form-control" name="search" placeholder="Search by title or author..." value="{{ request.GET.search }}">
+                <button class="btn btn-primary" type="submit">Search</button>
+            </form>
+        </div>
+    </div>
+
+    {% if books %}
+    <div class="row">
+        {% for book in books %}
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">{{ book.title }}</h5>
+                    <p class="card-text">
+                        <strong>Author:</strong> {{ book.author }}<br>
+                        <strong>ISBN:</strong> {{ book.isbn }}<br>
+                        <strong>Category:</strong> {{ book.category }}<br>
+                        <strong>Availability:</strong>
+                        {% if book.available_copies > 0 %}
+                        <span class="badge bg-success">Available ({{ book.available_copies }})</span>
+                        {% else %}
+                        <span class="badge bg-danger">Not Available</span>
+                        {% endif %}
+                    </p>
+                    <a href="{% url 'library:book_detail' book.id %}" class="btn btn-sm btn-primary">View Details</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="alert alert-info">
+        <p>No books found.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

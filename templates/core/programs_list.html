@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}Programs - UAF University{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1>Academic Programs</h1>
+            <p class="lead">Explore our wide range of undergraduate, graduate, and doctoral programs.</p>
+        </div>
+        <div class="col-md-4">
+            <form method="get" class="input-group">
+                <input type="text" class="form-control" name="search" placeholder="Search programs..." value="{{ request.GET.search }}">
+                <button class="btn btn-primary" type="submit">Search</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Filter by Degree</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="?level=diploma" class="text-decoration-none">Diploma</a></li>
+                        <li><a href="?level=bachelor" class="text-decoration-none">Bachelor's</a></li>
+                        <li><a href="?level=master" class="text-decoration-none">Master's</a></li>
+                        <li><a href="?level=phd" class="text-decoration-none">PhD</a></li>
+                        <li><a href="." class="text-decoration-none"><strong>All Programs</strong></a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-9">
+            {% if programs %}
+                {% for program in programs %}
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ program.name }}</h5>
+                        <p class="card-text">
+                            <span class="badge bg-info">{{ program.get_degree_level_display }}</span>
+                            <span class="badge bg-secondary">{{ program.department }}</span>
+                        </p>
+                        <p class="card-text">{{ program.description|truncatewords:30 }}</p>
+                        <small class="text-muted">
+                            Duration: {{ program.duration }} | 
+                            Capacity: {{ program.intake_capacity }}
+                        </small>
+                        <br><br>
+                        <a href="{% url 'core:program-detail' program.slug %}" class="btn btn-primary btn-sm">View Details</a>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="alert alert-info">No programs found matching your search.</div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Available Courses - UAF University{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1 class="mb-4">Available Courses</h1>
+
+    {% if courses %}
+    <div class="row">
+        {% for course in courses %}
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">{{ course.title }}</h5>
+                    <p class="card-text">{{ course.description|truncatewords:30 }}</p>
+                    <p class="text-muted small">
+                        <strong>Instructor:</strong> {{ course.instructor.get_full_name }}<br>
+                        <strong>Code:</strong> {{ course.course_code }}
+                    </p>
+                    <a href="{% url 'lms:course_detail' course.id %}" class="btn btn-primary btn-sm">View Course</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="alert alert-info">
+        <p>No courses available at the moment.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

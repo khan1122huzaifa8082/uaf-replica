@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Student Dashboard - UAF University{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1 class="mb-4">Student Dashboard</h1>
+
+    {% if user.is_authenticated %}
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h3>{{ enrolled_courses_count }}</h3>
+                    <p>Enrolled Courses</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h3>{{ cgpa|floatformat:2 }}</h3>
+                    <p>CGPA</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h3>{{ completed_credits }}</h3>
+                    <p>Credits Completed</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h3>${{ outstanding_balance|floatformat:2 }}</h3>
+                    <p>Outstanding Balance</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Quick Links</h5>
+                </div>
+                <div class="card-body">
+                    <a href="{% url 'student:profile' %}" class="btn btn-primary">View Profile</a>
+                    <a href="{% url 'student:courses' %}" class="btn btn-primary">Enrolled Courses</a>
+                    <a href="{% url 'student:transcript' %}" class="btn btn-primary">View Transcript</a>
+                    <a href="{% url 'student:payments' %}" class="btn btn-primary">Payment Details</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% else %}
+    <div class="alert alert-warning">
+        <p>Please <a href="{% url 'admin:login' %}">login</a> to access the student portal.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

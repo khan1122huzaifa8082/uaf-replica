@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact - UAF University{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="mb-4">Contact Us</h1>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Send us a Message</h5>
+                    <form method="post" action="{% url 'contact:send' %}">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Name</label>
+                            <input type="text" class="form-control" id="name" name="name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email" name="email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="phone" class="form-label">Phone</label>
+                            <input type="tel" class="form-control" id="phone" name="phone">
+                        </div>
+                        <div class="mb-3">
+                            <label for="subject" class="form-label">Subject</label>
+                            <input type="text" class="form-control" id="subject" name="subject" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="category" class="form-label">Category</label>
+                            <select class="form-select" id="category" name="category">
+                                <option value="general">General Inquiry</option>
+                                <option value="admission">Admission</option>
+                                <option value="technical">Technical Support</option>
+                                <option value="complaint">Complaint</option>
+                                <option value="feedback">Feedback</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="message" class="form-label">Message</label>
+                            <textarea class="form-control" id="message" name="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Contact Information</h5>
+                    <p class="card-text">
+                        <strong>Main Campus</strong><br>
+                        Fawara Jhang<br>
+                        Pakistan<br><br>
+                        <strong>Phone:</strong> +92-XX-XXXXX<br>
+                        <strong>Email:</strong> info@uaf.edu.pk
+                    </p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Office Hours</h5>
+                    <p class="card-text">
+                        <strong>Monday - Friday:</strong><br>
+                        9:00 AM - 5:00 PM<br><br>
+                        <strong>Saturday:</strong><br>
+                        10:00 AM - 2:00 PM
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% if departments %}
+    <div class="row mt-5">
+        <div class="col-md-12">
+            <h3>Departments</h3>
+            <div class="row">
+                {% for dept in departments %}
+                <div class="col-md-6 mb-3">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ dept.name }}</h5>
+                            <p class="card-text">
+                                <strong>Head:</strong> {{ dept.head_name }}<br>
+                                <strong>Phone:</strong> {{ dept.phone }}<br>
+                                <strong>Email:</strong> {{ dept.email }}
+                            </p>
+                            <p class="card-text"><small>{{ dept.address }}</small></p>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

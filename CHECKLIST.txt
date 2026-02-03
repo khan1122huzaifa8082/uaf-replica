@@ -1,0 +1,264 @@
+# UAF WEBSITE REPLICA - INSTALLATION CHECKLIST
+
+## Pre-Installation
+
+- [ ] Python 3.8+ is installed
+- [ ] You have access to command prompt/terminal
+- [ ] You have ~1GB free disk space
+- [ ] You are in the `uaf_replica` folder
+
+## Installation Process
+
+### Step 1: Run Setup Script
+
+**Windows:**
+- [ ] Double-click `setup.bat` OR
+- [ ] Right-click `setup.bat` → "Run as administrator"
+
+**Linux/Mac:**
+- [ ] Run: `chmod +x setup.sh`
+- [ ] Run: `./setup.sh`
+
+### Step 2: During Setup
+
+- [ ] Virtual environment is being created (automatic)
+- [ ] Packages are being installed (automatic)
+- [ ] Database is being initialized (automatic)
+- [ ] You will be asked to create admin account
+  - [ ] Entered username
+  - [ ] Entered email
+  - [ ] Entered strong password
+  - [ ] Confirmed password
+- [ ] Static files are being collected (automatic)
+
+### Step 3: Start Server
+
+**Windows:**
+- [ ] Double-click `run.bat` OR
+- [ ] Run: `run.bat`
+
+**Linux/Mac:**
+- [ ] Run: `chmod +x run.sh`
+- [ ] Run: `./run.sh`
+
+### Step 4: Verify Server is Running
+
+- [ ] Terminal shows "Starting development server..."
+- [ ] Terminal shows: "http://127.0.0.1:8000/"
+- [ ] Terminal is still open (don't close it!)
+
+## Post-Installation Testing
+
+### Test Home Page
+- [ ] Open http://localhost:8000/
+- [ ] Page loads successfully
+- [ ] Navigation menu is visible
+- [ ] Footer is visible
+
+### Test Admin Login
+- [ ] Go to http://localhost:8000/admin/
+- [ ] Enter admin username
+- [ ] Enter admin password
+- [ ] Login successful
+- [ ] Admin panel opens
+
+### Test Admin Panel Features
+- [ ] Can see "Programs" in admin
+- [ ] Can see "Faculty" in admin
+- [ ] Can see "News" in admin
+- [ ] Can see "Events" in admin
+- [ ] Can see "Courses" (LMS) in admin
+- [ ] Can see "Students" in admin
+- [ ] Can see "Books" (Library) in admin
+- [ ] Can see "Contact Messages" in admin
+
+## Adding Content
+
+### Create First Program
+- [ ] Go to Admin → Core → Programs
+- [ ] Click "Add Program"
+- [ ] Fill in program name
+- [ ] Select degree level
+- [ ] Enter description
+- [ ] Click Save
+- [ ] Program appears in list
+
+### Create First Faculty
+- [ ] Go to Admin → Auth → Users
+- [ ] Click "Add User"
+- [ ] Create a new user
+- [ ] Go back and set as Faculty role
+- [ ] Go to Admin → Core → Faculty
+- [ ] Click "Add Faculty"
+- [ ] Select user and fill details
+- [ ] Click Save
+
+### Create First News Article
+- [ ] Go to Admin → News → News Articles
+- [ ] Click "Add News Article"
+- [ ] Enter title
+- [ ] Enter content
+- [ ] Check "Is Published"
+- [ ] Click Save
+- [ ] Go to http://localhost:8000/news/
+- [ ] Article appears on news page
+
+### Create First Course (LMS)
+- [ ] Go to Admin → LMS → Courses
+- [ ] Click "Add Course"
+- [ ] Enter course code
+- [ ] Enter title
+- [ ] Select instructor
+- [ ] Click Save
+
+## Website Navigation Test
+
+- [ ] Home page loads: http://localhost:8000/
+- [ ] Programs page loads: http://localhost:8000/programs/
+- [ ] Faculty page loads: http://localhost:8000/faculty/
+- [ ] News page loads: http://localhost:8000/news/
+- [ ] Events page loads: http://localhost:8000/events/
+- [ ] Library page loads: http://localhost:8000/library/
+- [ ] Contact page loads: http://localhost:8000/contact/
+
+## Security Checks
+
+- [ ] Admin panel is password protected
+- [ ] Only authenticated users can access LMS
+- [ ] Only authenticated users can access Student Portal
+- [ ] Contact forms work properly
+- [ ] No sensitive data exposed in URLs
+
+## Documentation Review
+
+- [ ] Read START_HERE.txt
+- [ ] Read README.md
+- [ ] Understand project structure
+- [ ] Know where templates are stored
+- [ ] Know where static files are stored
+- [ ] Know how to add content
+
+## Customization
+
+- [ ] Changed website title (if needed)
+- [ ] Updated contact information
+- [ ] Added university logo (if available)
+- [ ] Updated footer information
+- [ ] Reviewed color scheme
+
+## Troubleshooting
+
+- [ ] Know how to stop the server (Ctrl+C)
+- [ ] Know how to restart the server
+- [ ] Can handle "Port already in use" error
+- [ ] Can navigate to alternate port (8001, 8002, etc)
+- [ ] Reviewed troubleshooting section in DETAILED_SETUP.md
+
+## Final Verification
+
+- [ ] All pages load without errors
+- [ ] All admin functions work
+- [ ] Database is saving data
+- [ ] Content appears on website
+- [ ] Admin changes reflect on website
+- [ ] Forms are working
+- [ ] Search functionality works
+- [ ] Pagination works
+
+## Ready for Development
+
+- [ ] Understand Django project structure
+- [ ] Know how to create new apps
+- [ ] Know how to create new models
+- [ ] Know how to create migrations
+- [ ] Know how to write views
+- [ ] Know how to create templates
+- [ ] Familiar with Django documentation
+
+## Ready for Production
+
+- [ ] Set DEBUG=False in settings
+- [ ] Change SECRET_KEY to strong value
+- [ ] Configure ALLOWED_HOSTS
+- [ ] Set up PostgreSQL (optional but recommended)
+- [ ] Configure email settings
+- [ ] Set up HTTPS/SSL
+- [ ] Configure static file serving
+- [ ] Set up logging
+- [ ] Create backup strategy
+
+## Optional Enhancements
+
+- [ ] Customize CSS styling
+- [ ] Add custom JavaScript
+- [ ] Add more templates
+- [ ] Integrate payment gateway
+- [ ] Add email notifications
+- [ ] Set up SMS alerts
+- [ ] Add search functionality
+- [ ] Create mobile app
+
+## Documentation & Training
+
+- [ ] Team members have access to README.md
+- [ ] Team knows how to add content
+- [ ] Team knows admin panel
+- [ ] Team knows where to store files
+- [ ] Team has backup passwords
+- [ ] Team has deployment guide
+
+## Backup & Maintenance
+
+- [ ] Created backup of db.sqlite3
+- [ ] Know how to restore from backup
+- [ ] Set up regular backup schedule
+- [ ] Know how to update dependencies
+- [ ] Know how to handle database issues
+- [ ] Set up monitoring (optional)
+
+---
+
+## ✅ INSTALLATION COMPLETE WHEN ALL BOXES ARE CHECKED
+
+**Completion Date**: _______________
+
+**Completed By**: _______________
+
+**Ready for Production**: _______________
+
+---
+
+## 📝 Notes
+
+Use this space for any notes or issues encountered:
+
+________________________________________________________________
+
+________________________________________________________________
+
+________________________________________________________________
+
+---
+
+## 🎉 Congratulations!
+
+Your UAF Website Replica is now:
+- ✅ Installed
+- ✅ Tested
+- ✅ Ready to Use
+- ✅ Ready for Content
+- ✅ Ready for Customization
+- ✅ Ready for Deployment
+
+**Next Steps:**
+1. Add more content through admin panel
+2. Customize templates and styling
+3. Train team members
+4. Plan deployment to production server
+5. Monitor and maintain the system
+
+---
+
+**Date Created**: February 2026  
+**Version**: 1.0.0  
+**Status**: Production Ready

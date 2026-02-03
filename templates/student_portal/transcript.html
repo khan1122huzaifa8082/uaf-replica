@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Academic Transcript - UAF University{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1 class="mb-4">Academic Transcript</h1>
+
+    {% if user.is_authenticated %}
+    {% if transcript %}
+    <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Transcript Details</h5>
+        </div>
+        <div class="card-body">
+            <p><strong>Student Name:</strong> {{ transcript.student.user.get_full_name }}</p>
+            <p><strong>Student ID:</strong> {{ transcript.student.student_id }}</p>
+            <p><strong>Program:</strong> {{ transcript.student.program }}</p>
+            <p><strong>Overall CGPA:</strong> {{ transcript.cgpa|floatformat:2 }}</p>
+            <p><strong>Total Credits:</strong> {{ transcript.total_credits }}</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Course History</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Course Code</th>
+                            <th>Course Title</th>
+                            <th>Credits</th>
+                            <th>Grade</th>
+                            <th>Semester</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for enrollment in courses %}
+                        <tr>
+                            <td>{{ enrollment.course.course_code }}</td>
+                            <td>{{ enrollment.course.title }}</td>
+                            <td>{{ enrollment.course.credits }}</td>
+                            <td>{{ enrollment.grade|default:"N/A" }}</td>
+                            <td>{{ enrollment.course.semester }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <button class="btn btn-success mt-4">Download Transcript (PDF)</button>
+    <a href="{% url 'student:dashboard' %}" class="btn btn-secondary mt-4">Back to Dashboard</a>
+
+    {% else %}
+    <div class="alert alert-info">
+        <p>No transcript available yet.</p>
+    </div>
+    {% endif %}
+
+    {% else %}
+    <div class="alert alert-warning">
+        <p>Please <a href="{% url 'admin:login' %}">login</a> to view your transcript.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

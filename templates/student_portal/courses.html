@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}My Courses - UAF University{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1 class="mb-4">My Enrolled Courses</h1>
+
+    {% if user.is_authenticated %}
+    {% if courses %}
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Course Code</th>
+                    <th>Course Title</th>
+                    <th>Instructor</th>
+                    <th>Credits</th>
+                    <th>Grade</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for course in courses %}
+                <tr>
+                    <td>{{ course.course.course_code }}</td>
+                    <td>{{ course.course.title }}</td>
+                    <td>{{ course.course.instructor.get_full_name }}</td>
+                    <td>{{ course.course.credits }}</td>
+                    <td>{{ course.grade|default:"Not Graded" }}</td>
+                    <td>
+                        {% if course.grade %}
+                        <span class="badge bg-success">Completed</span>
+                        {% else %}
+                        <span class="badge bg-warning">In Progress</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="alert alert-info">
+        <p>You are not enrolled in any courses yet.</p>
+    </div>
+    {% endif %}
+
+    <a href="{% url 'student:dashboard' %}" class="btn btn-secondary">Back to Dashboard</a>
+    {% else %}
+    <div class="alert alert-warning">
+        <p>Please <a href="{% url 'admin:login' %}">login</a> to view your courses.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

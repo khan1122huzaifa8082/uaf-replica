@@ -1,0 +1,29 @@
+/* UAF Website - Custom CSS */
+
+:root {
+    --primary-color: #1e40af;
+    --secondary-color: #15803d;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.navbar {
+    background-color: var(--primary-color);
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+    background-color: #1e3a8a;
+    border-color: #1e3a8a;
+}
+
+footer {
+    margin-top: 3rem;
+    padding-top: 2rem;
+}

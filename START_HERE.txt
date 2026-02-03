@@ -1,0 +1,279 @@
+# GETTING STARTED - First Time User Checklist
+
+## 📋 Before You Begin
+
+- [ ] You have Python 3.8 or higher installed
+- [ ] You have navigated to the `uaf_replica` folder
+- [ ] You have administrative access to your computer
+
+---
+
+## 🚀 Step 1: Run Setup (Choose One)
+
+### For Windows Users:
+```
+Double-click setup.bat
+OR
+Right-click setup.bat → Run as administrator
+```
+
+### For Linux/Mac Users:
+```bash
+chmod +x setup.sh
+./setup.sh
+```
+
+**The setup will automatically:**
+- ✅ Create a Python virtual environment
+- ✅ Install all required packages
+- ✅ Create the database
+- ✅ Ask you to create an admin account
+
+---
+
+## 📝 Step 2: Create Admin Account
+
+During setup, you'll be asked for:
+```
+Username: (e.g., admin)
+Email: (e.g., admin@uaf.edu.pk)
+Password: (choose a strong password)
+Password confirmation: (re-type password)
+```
+
+**Save this information!** You'll need it to login.
+
+---
+
+## ▶️ Step 3: Run the Server (Choose One)
+
+### For Windows Users:
+```
+Double-click run.bat
+OR
+Right-click run.bat → Open with → Command Prompt
+```
+
+### For Linux/Mac Users:
+```bash
+./run.sh
+```
+
+You should see something like:
+```
+Starting development server at http://127.0.0.1:8000/
+```
+
+**Don't close this window while using the website!**
+
+---
+
+## 🌐 Step 4: Open the Website
+
+Once the server is running, open your web browser and visit:
+
+| Component | URL |
+|-----------|-----|
+| **Home Page** | http://localhost:8000/ |
+| **Admin Panel** | http://localhost:8000/admin/ |
+| **Programs** | http://localhost:8000/programs/ |
+| **Faculty** | http://localhost:8000/faculty/ |
+| **News** | http://localhost:8000/news/ |
+| **Library** | http://localhost:8000/library/ |
+| **Contact** | http://localhost:8000/contact/ |
+
+---
+
+## 🔐 Step 5: Login to Admin
+
+1. Go to: http://localhost:8000/admin/
+2. Enter your admin credentials (username and password)
+3. Click **Sign In**
+
+---
+
+## ➕ Step 6: Add Content to Your Website
+
+Now you can add content through the Admin Panel:
+
+### Add Programs:
+1. Click **Programs** in the left menu
+2. Click **Add Program**
+3. Fill in:
+   - Name (e.g., "Computer Science")
+   - Degree Level
+   - Department
+   - Duration
+   - Description
+   - Intake Capacity
+4. Click **Save**
+
+### Add Faculty Members:
+1. Click **Users** → **Users**
+2. Click **Add User**
+3. Create a user (username, password)
+4. Go to **User Profiles**
+5. Set role to "Faculty"
+6. Go to **Faculty**
+7. Click **Add Faculty**
+8. Select the user and fill in details
+
+### Add News Articles:
+1. Click **News** → **News Articles**
+2. Click **Add News Article**
+3. Fill in title, content, author
+4. Check **Is Published**
+5. Click **Save**
+
+### Add Events:
+1. Click **Core** → **Events**
+2. Click **Add Event**
+3. Fill in event details
+4. Set start and end dates
+5. Click **Save**
+
+### Create LMS Courses:
+1. Click **LMS** → **Courses**
+2. Click **Add Course**
+3. Fill in course details
+4. Select instructor
+5. Click **Save**
+
+---
+
+## 🎨 Step 7: Customize Your Website
+
+### Change Colors/Branding:
+1. Edit `templates/base.html`
+2. Look for Bootstrap classes (e.g., `bg-primary`)
+3. Modify CSS in `static/` folder
+
+### Change Text:
+1. Edit HTML files in `templates/` folder
+2. Update "UAF University" to your institution name
+3. Update contact information
+
+### Add Logo:
+1. Place your logo image in `static/images/`
+2. Edit `base.html` and add: `<img src="/static/images/logo.png" alt="Logo">`
+
+---
+
+## 📧 Step 8: Test Features
+
+### Test Contact Form:
+1. Go to Contact page: http://localhost:8000/contact/
+2. Fill in the form
+3. Check Admin Panel → Contact → Contact Messages
+
+### Test Student Portal:
+1. Create a student user
+2. Create a student registration in Admin
+3. Login as student
+4. Visit: http://localhost:8000/student/
+
+### Test Library:
+1. Add books in Admin → Library → Books
+2. Visit: http://localhost:8000/library/
+
+---
+
+## 🆘 Troubleshooting
+
+### "Python not found" error?
+- Reinstall Python
+- Make sure to check "Add Python to PATH" during installation
+- Try `python3` instead of `python`
+
+### "Port 8000 already in use"?
+Run on a different port:
+```bash
+python manage.py runserver 8001
+```
+Then visit: http://localhost:8001/
+
+### "Module not found" error?
+The virtual environment might not be activated. Run:
+```bash
+# Windows:
+venv\Scripts\activate
+
+# Linux/Mac:
+source venv/bin/activate
+```
+
+### "Database locked" error?
+Delete the database and restart:
+```bash
+rm db.sqlite3
+python manage.py migrate
+```
+
+### Still having issues?
+1. Check DETAILED_SETUP.md for common issues
+2. Review README.md for detailed help
+3. Check Django documentation: https://docs.djangoproject.com/
+
+---
+
+## 📚 Learn More
+
+Read these files for detailed information:
+- **README.md** - Full documentation
+- **QUICK_START.md** - Quick reference guide
+- **DETAILED_SETUP.md** - Installation help
+- **FEATURE_CHECKLIST.md** - What's included
+- **PROJECT_SUMMARY.txt** - Project overview
+
+---
+
+## ✅ Quick Checklist
+
+- [ ] Setup complete
+- [ ] Server is running
+- [ ] Can access home page
+- [ ] Can login to admin
+- [ ] Added at least one program
+- [ ] Added at least one faculty
+- [ ] Added at least one news article
+- [ ] Tested contact form
+
+---
+
+## 🎉 You're Ready!
+
+Your UAF website replica is now running. You can:
+1. ✅ Browse the website
+2. ✅ Manage content from admin panel
+3. ✅ Customize appearance
+4. ✅ Add users and assign roles
+5. ✅ Deploy to a server when ready
+
+---
+
+## 📞 Quick Reference
+
+**Starting the Website:**
+- Windows: Double-click `run.bat`
+- Linux/Mac: `./run.sh`
+
+**Accessing Admin:**
+- URL: http://localhost:8000/admin/
+- Username: (your admin username)
+- Password: (your admin password)
+
+**Stopping the Server:**
+- Press `Ctrl+C` in the terminal window
+
+**Resetting Everything:**
+- Delete `db.sqlite3`
+- Run `python manage.py migrate`
+- Run `python manage.py createsuperuser`
+
+---
+
+**Created**: February 2026  
+**Version**: 1.0.0  
+**Status**: ✅ Ready to Use
+
+Enjoy your UAF website replica! 🚀
